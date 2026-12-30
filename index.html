@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Fysstark</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f5f4f1" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Fysstark" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="description" content="30 dagar med korta pass hemma. 15 minuter om dagen, utan utrustning. Samla poäng och följ varandra i topplistan." />
+    <!-- Dold för sökmotorer så länge vem som helst som hittar sidan kan skapa ett konto. -->
+    <meta name="robots" content="noindex" />
+    <!-- Förhandsvisningen när länken delas. Bilden ligger i public/media/dela.png. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Fysstark" />
+    <meta property="og:title" content="Fysstark: 15 minuter om dagen i 30 dagar" />
+    <meta property="og:description" content="Korta pass hemma, utan utrustning. Samla poäng och följ varandra i topplistan." />
+    <meta property="og:image" content="https://fysstark.se/media/dela.png?2" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Fysstark. 30 dagar hemma, 15 minuter om dagen." />
+    <meta property="og:locale" content="sv_SE" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png?3" />
+    <script>
+      // Installation och notiser kräver en säker anslutning.
+      if (location.protocol === 'http:' && location.hostname === 'fysstark.se') location.replace('https:' + location.href.slice(5));
+      try {
+        if (JSON.parse(localStorage.getItem('form30:v1') || '{}').theme === 'morkt') {
+          document.documentElement.dataset.appearance = 'morkt';
+        }
+      } catch (e) {}
+      // Telefoner hålls stående. En surfplatta får användas åt båda hållen.
+      if (Math.min(screen.width, screen.height) >= 600) {
+        document.querySelector('link[rel="manifest"]')?.setAttribute('href', './manifest-platta.webmanifest');
+      }
+    </script>
+    <script type="module" crossorigin src="./assets/index-DNW2rVJg.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Bt2ttBGq.css">
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+      // Startar inte appen visas en förklaring i stället för en tom sida. Startar den senare ersätts texten.
+      setTimeout(function () {
+        var root = document.getElementById('root');
+        if (!root.firstChild) root.innerHTML = '<p style="max-width:340px;margin:30vh auto 0;padding:0 24px;line-height:1.5"><b>Fysstark kunde inte starta.</b><br>Kontrollera uppkopplingen och öppna sidan igen. Telefonen behöver iOS 16.4 eller senare, eller en uppdaterad Chrome på Android.</p>';
+      }, 10000);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,2 @@
+Lägg övningarnas videoklipp (.mp4/.webm), GIF-filer eller Lottie-filer (.json) här
+och koppla dem i src/config/media.ts.

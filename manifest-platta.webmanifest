@@ -1,0 +1,22 @@
+{
+  "name": "Fysstark",
+  "short_name": "Fysstark",
+  "description": "30 dagar · Kroppsvikt & Förbränning",
+  "lang": "sv",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f4f1",
+  "theme_color": "#f5f4f1",
+  "related_applications": [{ "platform": "webapp", "url": "https://fysstark.se/manifest-platta.webmanifest" }],
+  "shortcuts": [
+    { "name": "Dagens pass", "url": "./?pass", "icons": [{ "src": "genvag-pass.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Registrera steg", "url": "./?steg", "icons": [{ "src": "genvag-steg.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Topplistan", "url": "./?topplista", "icons": [{ "src": "genvag-lista.png", "sizes": "192x192", "type": "image/png" }] }
+  ],
+  "icons": [
+    { "src": "icon-192.png?3", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png?3", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-rund-512.png?3", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
