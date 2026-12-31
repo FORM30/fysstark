@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Fysstark</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <style>
+      body { margin: 0; min-height: 100dvh; display: grid; place-items: center; background: #f5f4f1; color: #18181b; font: 16px/1.5 system-ui, sans-serif; text-align: center; }
+      h1 { margin: 0; font-size: 28px; letter-spacing: -0.02em; }
+      h1 span { color: #f9572a; }
+      p { margin: 4px 24px 24px; }
+      a { display: inline-block; padding: 14px 24px; border-radius: 18px; background: #f9572a; color: #fff; font-weight: 700; text-decoration: none; }
+      @media (prefers-color-scheme: dark) { body { background: #0d0d0f; color: #f4f4f5; } }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Fys<span>stark</span></h1>
+      <p>Den här sidan finns inte.</p>
+      <a id="hem" href="/">Öppna Fysstark</a>
+    </main>
+    <script>
+      // Visas av GitHub Pages när adressen är felskriven, till exempel fysstark.se/form30. Leder direkt till appen.
+      var start = location.hostname === 'form30.github.io' ? '/form30/' : '/';
+      var hem = start + location.search + location.hash;
+      document.getElementById('hem').href = hem;
+      if (location.pathname !== start) location.replace(hem);
+    </script>
+  </body>
+</html>

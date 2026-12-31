@@ -1,5 +1,5 @@
-const VERSION = "be242fe91b";
-const ASSETS = ["./","./apple-touch-icon.png","./assets/index-CkYUhMBg.css","./assets/index-hEvWPvwQ.js","./assets/kor-Ce_M2XKN.mp3","./assets/lottie_light-DsJgRY61.js","./assets/vila-ImkHEyo0.mp3","./genvag-lista.png","./genvag-pass.png","./genvag-steg.png","./icon-192.png","./icon-512.png","./icon-rund-512.png","./icon-rund.svg","./icon.svg","./index.html","./manifest-platta.webmanifest","./manifest.webmanifest"];
+const VERSION = "2f15969ddb";
+const ASSETS = ["./","./apple-touch-icon.png","./assets/index-BFeElipf.js","./assets/index-iWKFxHyJ.css","./assets/kor-Ce_M2XKN.mp3","./assets/lottie_light-BPx1Tl_i.js","./assets/vila-ImkHEyo0.mp3","./genvag-lista.png","./genvag-pass.png","./genvag-steg.png","./icon-192.png","./icon-512.png","./icon-rund-512.png","./icon-rund.svg","./icon.svg","./index.html","./manifest-platta.webmanifest","./manifest.webmanifest"];
 // Till och med versionen den 29 december 2026 kl. 15 stod versionen direkt efter form30-. Se hurry nedan.
 const CACHE = `form30-v2-${VERSION}`;
 const isEarly = (name) => /^form30-[0-9a-f]{10}$/.test(name);
@@ -54,9 +54,11 @@ self.addEventListener('push', (event) => {
   try {
     message = event.data.json();
   } catch { /* Tom notis: visa standardtexten. */ }
-  event.waitUntil(self.registration.showNotification(message.title || 'Fysstark', {
+  // En etta på ikonen tills passet är gjort, på iPhone. Appen tar bort den. Se src/utils/badge.ts.
+  const badge = message.tag === 'paminnelse' ? self.navigator.setAppBadge?.(1)?.catch(() => {}) : undefined;
+  event.waitUntil(Promise.all([badge, self.registration.showNotification(message.title || 'Fysstark', {
     body: message.body || '', tag: message.tag, lang: 'sv', icon: './icon-192.png',
-  }));
+  })]));
 });
 
 // En notis om ny feedback öppnar inkorgen. Se src/utils/notice.ts.
