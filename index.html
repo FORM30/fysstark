@@ -2,16 +2,14 @@
 <html lang="sv">
   <head>
     <meta charset="UTF-8" />
-    <title>Fysstark</title>
+    <title>Fysstark: 15 minuter om dagen i 30 dagar</title>
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#f5f4f1" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Fysstark" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-    <meta name="description" content="30 dagar med korta pass hemma. 15 minuter om dagen, utan utrustning. Samla poäng och följ varandra i topplistan." />
-    <!-- Dold för sökmotorer så länge vem som helst som hittar sidan kan skapa ett konto. -->
-    <meta name="robots" content="noindex" />
+    <meta name="description" content="Gratis app med korta pass hemma, utan utrustning. Samla poäng för pass och steg och följ varandra i topplistan." />
     <!-- Förhandsvisningen när länken delas. Bilden ligger i public/media/dela.png. -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Fysstark" />
@@ -29,6 +27,38 @@
     <script>
       // Installation och notiser kräver en säker anslutning.
       if (location.protocol === 'http:' && location.hostname === 'fysstark.se') location.replace('https:' + location.href.slice(5));
+    </script>
+    <!-- startsidan: vägval -->
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Fysstark","url":"https://fysstark.se/","inLanguage":"sv"}</script>
+    <script>
+      // app: den som är med, är inbjuden eller har appen. logga-in: bara inloggning. start: startsidan, för alla andra.
+      (function () {
+        var root = document.documentElement, query = new URLSearchParams(location.search), agent = navigator.userAgent, saved = {}, invited = false;
+        var has = function (name) { return query.has(name); };
+        var installed = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+        var apple = /iPhone|iPad|iPod/.test(agent) || (/Macintosh/.test(agent) && navigator.maxTouchPoints > 1);
+        try {
+          saved = JSON.parse(localStorage.getItem('form30:v1') || '{}');
+          invited = localStorage.getItem('form30:inbjuden') === '1';
+        } catch (e) {}
+        var login = has('logga-in');
+        invited = invited || !!saved.account || location.hostname === 'form30.github.io'
+          || (query.get('inbjudan') || '').trim().toLowerCase() === 'norrsken27'
+          || has('flytt') || has('oppna') || has('pass') || has('steg') || has('topplista') || (has('installera') && !login)
+          // På iPhone delar appen inte lagring med webbläsaren. Den som inte är inbjuden får en egen adress i appen, se nedan.
+          || (installed && apple && !login && !has('start'));
+        var entry = invited ? 'app' : has('start') ? 'start' : login || installed ? 'logga-in' : 'start';
+        root.dataset.entry = entry;
+        if (entry === 'app') try { localStorage.setItem('form30:inbjuden', '1'); } catch (e) {}
+        if (entry !== 'start') document.title = 'Fysstark';
+        // Startsidan går inte att installera som app. På iPhone öppnar en genväg då samma sida igen.
+        if (entry === 'start') document.querySelector('link[rel="manifest"]').remove();
+        if (entry === 'start' && apple && !has('start')) history.replaceState(history.state, '', location.pathname + '?start');
+        if (entry === 'logga-in' && apple) document.querySelector('link[rel="manifest"]').setAttribute('href', './manifest-logga-in.webmanifest');
+      })();
+    </script>
+    <!-- /startsidan: vägval -->
+    <script>
       try {
         if (JSON.parse(localStorage.getItem('form30:v1') || '{}').theme === 'morkt') {
           document.documentElement.dataset.appearance = 'morkt';
@@ -36,19 +66,116 @@
       } catch (e) {}
       // Telefoner hålls stående. En surfplatta får användas åt båda hållen.
       if (Math.min(screen.width, screen.height) >= 600) {
-        document.querySelector('link[rel="manifest"]')?.setAttribute('href', './manifest-platta.webmanifest');
+        document.querySelector('link[rel="manifest"][href$="/manifest.webmanifest"]')?.setAttribute('href', './manifest-platta.webmanifest');
       }
     </script>
-    <script type="module" crossorigin src="./assets/index-Bum_zNIw.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-FgbabXOB.css">
+    <!-- startsidan: utseende -->
+    <style>#startsida{display:none}[data-entry=start]{touch-action:auto;--lightningcss-light:initial;--lightningcss-dark: ;color-scheme:light;background:#f5f4f1;height:auto;zoom:1!important}[data-entry=start] body{overscroll-behavior:auto;background:#f5f4f1;height:auto}[data-entry=start] #root{display:none}[data-entry=start] #startsida{display:block}#startsida{color:#18181b;font-size:17px;line-height:1.5;overflow:hidden}#startsida *{box-sizing:border-box}#startsida h1,#startsida h2,#startsida h3,#startsida p{margin:0}#startsida h1,#startsida h2,#startsida h3{font-weight:800}#startsida img{height:auto;display:block}#startsida .bredd{max-width:1120px;padding-left:max(24px, env(safe-area-inset-left));padding-right:max(24px, env(safe-area-inset-right));margin:0 auto}#startsida .namn{letter-spacing:-.02em;font-size:26px;font-weight:800;line-height:1}#startsida .namn span{color:#f9572a}#startsida header{padding-top:calc(env(safe-area-inset-top,0px) + 20px);justify-content:space-between;align-items:center;padding-bottom:20px;display:flex}#startsida header a{color:#18181b;align-items:center;min-height:44px;padding:0 4px;font-size:16px;font-weight:600;text-decoration:none;display:flex}#startsida .overst{flex-wrap:wrap;align-items:center;gap:48px;padding-top:24px;padding-bottom:72px;display:flex}#startsida .overst>div{flex:340px;min-width:0}#startsida h1{letter-spacing:-.035em;text-wrap:balance;font-size:clamp(40px,6.2vw,76px);line-height:1.02}#startsida .ingress{color:#4b4b52;text-wrap:pretty;max-width:460px;margin-top:24px;font-size:20px}#startsida .knappar{flex-wrap:wrap;gap:12px;margin-top:32px;display:flex}#startsida .knapp{color:#fff;min-height:58px;font:inherit;background:#f9572a;border:1px solid #0000;border-radius:18px;justify-content:center;align-items:center;padding:0 28px;font-size:19px;font-weight:700;text-decoration:none;display:flex}#startsida .knapp.ljus{color:#18181b;background:#fff;border-color:#d9d5ce}#startsida .liten{color:#5f5f67;font-size:15px}#startsida .telefoner{background:#18181b;border-radius:36px;justify-content:center;align-items:flex-start;gap:clamp(12px,1.6vw,20px);height:clamp(380px,40vw,520px);padding:clamp(28px,3.4vw,44px) clamp(20px,2vw,28px) 0;display:flex;overflow:hidden}#startsida .telefoner img{border-radius:clamp(16px,2vw,26px);width:calc(50% - 8px);max-width:236px}#startsida .telefoner img+img{margin-top:clamp(40px,5vw,68px)}#startsida .vit{background:#fff;border-top:1px solid #e6e3de;border-bottom:1px solid #e6e3de}#startsida .kort{flex-wrap:wrap;gap:48px 32px;padding-top:72px;padding-bottom:72px;display:flex}#startsida .kort article,#startsida .dagar>div{flex:260px;min-width:0}#startsida .bild{background:#f5f4f1;border-radius:26px;justify-content:center;height:340px;padding:28px 24px 0;display:flex;overflow:hidden}#startsida .bild img{border-radius:26px 26px 0 0;align-self:flex-start;width:250px;box-shadow:0 12px 36px #18181b29}#startsida .kort h2{letter-spacing:-.02em;margin-top:24px;font-size:24px;line-height:1.2}#startsida article p,#startsida .dagar p{color:#4b4b52;margin-top:8px}#startsida .kort>p{flex:1 0 100%;margin-top:-20px;font-size:14px}#startsida .plan{padding-top:80px;padding-bottom:80px}#startsida .plan h2{letter-spacing:-.03em;text-wrap:balance;font-size:clamp(32px,4vw,46px);line-height:1.1}#startsida .streck{grid-template-columns:repeat(30,minmax(0,1fr));gap:clamp(2px,.5vw,7px);margin-top:36px;display:grid}#startsida .streck i{background:#22a559;border-radius:6px;height:44px}#startsida .streck i:first-child,#startsida .streck i:nth-child(15),#startsida .streck i:nth-child(30){background:#f9572a}#startsida .dagar{flex-wrap:wrap;gap:32px;margin-top:32px;display:flex}#startsida .dagar h3{font-size:21px}#startsida .dagar .test{color:#c93a0a}#startsida .mork{color:#f4f4f5;background:#18181b;border-radius:36px;flex-wrap:wrap;align-items:center;gap:32px 56px;padding:clamp(32px,5vw,64px);display:flex}#startsida .mork>div:first-child{flex:280px;min-width:0}#startsida .mork>div:last-child{flex:240px;gap:12px;max-width:360px;display:grid}#startsida .mork h2{letter-spacing:-.03em;text-wrap:balance;font-size:clamp(30px,3.6vw,42px);line-height:1.12}#startsida .mork p{color:#c9c9cf;max-width:500px;margin-top:16px;font-size:18px}#startsida .mork .knapp{padding:0 12px}#startsida .mork .ljus{color:#f4f4f5;background:0 0;border-color:#55555e}#startsida footer{padding-top:72px;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 40px);flex-wrap:wrap;justify-content:space-between;gap:8px 24px;display:flex}#startsida dialog{color:#18181b;background:#fff;border:0;border-radius:28px;width:min(420px,100vw - 32px);margin:auto;padding:28px}#startsida dialog::backdrop{background:#0009}#startsida dialog h2{letter-spacing:-.02em;font-size:26px;line-height:1.15}#startsida dialog p{color:#4b4b52;margin-top:10px}#startsida dialog label{margin-top:20px;font-size:15px;font-weight:600;display:block}#startsida dialog input{color:#18181b;width:100%;height:52px;font:inherit;background:#f5f4f1;border:1px solid #d9d5ce;border-radius:16px;margin-top:6px;padding:0 16px;font-weight:400;display:block}#startsida dialog .fel{color:#b91c1c;font-size:15px;font-weight:600}#startsida dialog .knapp{width:100%;margin-top:16px}#startsida dialog .stang{width:100%;min-height:48px;font:inherit;color:#5f5f67;background:0 0;border:0;margin-top:4px;font-size:16px;font-weight:600}</style>
+    <!-- /startsidan: utseende -->
+    <script type="module" crossorigin src="./assets/index-x0wCcEkx.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DwIdPnH0.css">
   </head>
   <body>
+    <!-- startsidan: innehåll. Ligger här och inte i appen, så att Google kan läsa texten. Namnen i bilderna är påhittade. -->
+    <div id="startsida">
+      <header class="bredd">
+        <div class="namn">Fys<span>stark</span></div>
+        <a href="./?logga-in" rel="nofollow">Logga in</a>
+      </header>
+      <main>
+        <section class="bredd overst">
+          <div>
+            <h1>15 minuter om dagen i 30 dagar</h1>
+            <p class="ingress">Fysstark är en gratis app med korta pass hemma, utan utrustning. Ni tränar samma pass samma dag och följer varandra i en topplista.</p>
+            <div class="knappar">
+              <button type="button" class="knapp" data-inbjudan>Jag har en inbjudan</button>
+              <a href="./?logga-in" rel="nofollow" class="knapp ljus">Logga in</a>
+            </div>
+            <p class="liten" style="margin-top: 18px">Du behöver en inbjudan för att vara med.</p>
+          </div>
+          <div class="telefoner">
+            <img src="./media/start-pass.webp" width="520" height="1067" loading="lazy" alt="Ett pass i appen: en figur gör knäböj och klockan räknar ner" />
+            <img src="./media/start-trana.webp" width="520" height="1067" loading="lazy" alt="Fliken Träna med dagens pass och antal steg" />
+          </div>
+        </section>
+        <section class="vit">
+          <div class="bredd kort">
+            <article>
+              <div class="bild"><img src="./media/start-ovning.webp" width="520" height="1067" loading="lazy" alt="Armhävningar med 26 sekunder kvar" /></div>
+              <h2>Appen visar varje övning</h2>
+              <p>Figuren visar rörelsen, klockan räknar ner och rösten säger Kör och Vila. Varje övning har en lättare variant.</p>
+            </article>
+            <article>
+              <div class="bild"><img src="./media/start-topplista.webp" width="520" height="1067" loading="lazy" alt="Topplista med poäng för veckan" /></div>
+              <h2>Ni följer varandra</h2>
+              <p>Passet ger 100 poäng och stegen upp till 50. Veckans topplista börjar om varje måndag, så att alla får en ny chans.</p>
+            </article>
+            <article>
+              <div class="bild"><img src="./media/start-utveckling.webp" width="520" height="1067" loading="lazy" alt="Fliken Utveckling med poäng och veckans steg" /></div>
+              <h2>Du ser din utveckling</h2>
+              <p>Poäng, steg och resultat samlas på ett ställe. Fystest, vikt och mått ser bara du.</p>
+            </article>
+            <p class="liten">Namnen i bilderna är påhittade.</p>
+          </div>
+        </section>
+        <section class="bredd plan">
+          <h2>Så går de 30 dagarna till</h2>
+          <div class="streck" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="dagar">
+            <div><h3 class="test">Dag 1</h3><p>Du gör ett fystest på cirka 15 minuter. Resultatet är ditt eget startvärde.</p></div>
+            <div><h3>Varje dag</h3><p>Ett nytt pass på 15 minuter. Missar du en dag kan du ta igen den inom två dagar.</p></div>
+            <div><h3 class="test">Dag 15 och 30</h3><p>Du gör om testet och ser hur du har utvecklats.</p></div>
+          </div>
+        </section>
+        <section class="bredd">
+          <div class="mork">
+            <div>
+              <h2>Du blir inbjuden av någon du känner</h2>
+              <p>Gruppen är till för vänner och släkt. Öppna länken du har fått, så kommer du direkt till appen.</p>
+            </div>
+            <div>
+              <button type="button" class="knapp" data-inbjudan>Jag har en inbjudan</button>
+              <a href="./?logga-in" rel="nofollow" class="knapp ljus">Logga in</a>
+            </div>
+          </div>
+        </section>
+      </main>
+      <footer class="bredd liten">
+        <span>Fysstark är gratis och fungerar på iPhone, Android, surfplatta och dator.</span>
+        <span>fysstark.se</span>
+      </footer>
+      <dialog aria-labelledby="inbjudan-rubrik">
+        <form action="./" method="get">
+          <h2 id="inbjudan-rubrik">Öppna länken i din inbjudan</h2>
+          <p>Den leder direkt till appen. Har du fått en kod skriver du den här.</p>
+          <label>Kod<input name="inbjudan" required maxlength="30" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" /></label>
+          <p class="fel" role="alert" hidden>Koden stämmer inte. Fråga den som bjöd in dig.</p>
+          <button class="knapp">Fortsätt</button>
+          <button type="button" class="stang">Stäng</button>
+        </form>
+      </dialog>
+    </div>
+    <script>
+      (function () {
+        var page = document.getElementById('startsida');
+        if (document.documentElement.dataset.entry !== 'start') return page.remove();
+        var box = page.querySelector('dialog'), given = new URLSearchParams(location.search).get('inbjudan');
+        page.querySelectorAll('[data-inbjudan]').forEach(function (b) { b.onclick = function () { box.showModal(); }; });
+        page.querySelector('.stang').onclick = function () { box.close(); };
+        if (given !== null) {
+          page.querySelector('input').value = given;
+          page.querySelector('.fel').hidden = false;
+          box.showModal();
+        }
+      })();
+    </script>
+    <!-- /startsidan: innehåll -->
     <div id="root"></div>
     <script>
       // Startar inte appen visas en förklaring i stället för en tom sida. Startar den senare ersätts texten.
       setTimeout(function () {
         var root = document.getElementById('root');
-        if (!root.firstChild) root.innerHTML = '<p style="max-width:340px;margin:30vh auto 0;padding:0 24px;line-height:1.5"><b>Fysstark kunde inte starta.</b><br>Kontrollera uppkopplingen och öppna sidan igen. Telefonen behöver iOS 16.4 eller senare, eller en uppdaterad Chrome på Android.</p>';
+        if (!root.firstChild && document.documentElement.dataset.entry !== 'start') root.innerHTML = '<p style="max-width:340px;margin:30vh auto 0;padding:0 24px;line-height:1.5"><b>Fysstark kunde inte starta.</b><br>Kontrollera uppkopplingen och öppna sidan igen. Telefonen behöver iOS 16.4 eller senare, eller en uppdaterad Chrome på Android.</p>';
       }, 10000);
     </script>
   </body>
